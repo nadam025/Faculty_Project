@@ -1,0 +1,47 @@
+﻿ @* @model IEnumerable<Lab1.Models.Student> *@
+@* @using System.Linq  *@
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head><title></title></head>
+    <body>
+
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>Students List</h2>
+            <a href="@Url.Action("Add", "Student")" class="btn btn-success">+ Add Student</a>
+        </div>
+
+        <table class="table table-bordered table-striped shadow-sm">
+            <thead class="table-primary">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th style="width: 250px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var student  in Model)
+                {
+                    <tr>
+                        <td>@student.Id</td>
+                        <td>@student.Name</td>
+                        <td>@student.Department?.Name</td>
+                        <td>
+                            <a href="@Url.Action("Details", "Student", new { id = student.Id })" class="btn btn-info btn-sm">View</a>
+
+                            <a href="@Url.Action("DetailsVM", "Student", new { id = student.Id })" class="btn btn-info btn-sm">View VM</a>
+                            <a href="@Url.Action("Edit", "Student", new { id = student.Id })" class="btn btn-warning btn-sm">Edit</a>
+
+                            <form asp-action="Delete" asp-route-id="@student.Id" method="post" style="display:inline;"
+                                  onsubmit="return confirm('Are you sure you want to delete this student?');">
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    </body>
+</html>

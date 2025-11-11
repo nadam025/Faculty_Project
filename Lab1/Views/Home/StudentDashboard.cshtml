@@ -1,0 +1,31 @@
+﻿@model Lab1.Models.Student
+
+<h2>Welcome, @Model.Name</h2>
+
+<h3>Your Courses:</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Course Title</th>
+            <th>Hours</th>
+            <th>Total Mark</th>
+            <th>Min Mark</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model?.StudentCourses != null && Model.StudentCourses.Any())
+        {
+            foreach (var sc in Model.StudentCourses)
+            {
+                <tr>
+                    <td>@sc.Course.Title</td>
+                    <td>@sc.Grade</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <p>No courses found for this student.</p>
+        }
+    </tbody>
+</table>

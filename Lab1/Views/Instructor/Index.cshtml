@@ -1,0 +1,51 @@
+﻿@model IEnumerable<Lab1.Models.Instructor>
+
+@{
+    ViewData["Title"] = "Instructors";
+}
+
+<h2>Instructors List</h2>
+
+<p>
+    <a asp-action="Add" class="btn btn-primary">+ Add New Instructor</a>
+</p>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Courses</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var instructor in Model)
+        {
+            <tr>
+                <td>@instructor.Name</td>
+                <td>@instructor.Department?.Name</td>
+                <td>
+                    <ul>
+                        @if (instructor.InstructorCourses != null && instructor.InstructorCourses.Any())
+                        {
+                            foreach (var ic in instructor.InstructorCourses)
+                            {
+                                <li>@ic.Course.Title</li>
+                            }
+                        }
+                        else
+                        {
+                            <li>No Courses Assigned</li>
+                        }
+                    </ul>
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@instructor.Id" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@instructor.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@instructor.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

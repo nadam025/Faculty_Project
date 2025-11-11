@@ -1,0 +1,40 @@
+﻿@*
+For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><title> Details Bage</title>
+<style>
+    h2{
+        margin-left: 20px
+    }
+</style>    
+</head>
+<body>
+<div class="container mt-5">
+<div class="card shadow-lg border-0 rounded-3" style="max-width: 500px; margin: auto;">
+<div class="card-header bg-primary text-white text-center">
+    <h4>Student Details</h4>
+</div>
+<div class="card-body text-center">
+    <img src="~/images.jpeg"
+            alt="Student Avatar"
+            width="100" class="mb-3 rounded-circle shadow-sm" />
+    <h5 class="card-title">@Model.Name</h5>
+    <p class="card-text">
+        <strong>ID:</strong> @Model.Id <br />
+        <strong>Age:</strong> @Model.Age <br />
+                    <strong>Address:</strong> @Model.Address <br />
+                    <strong>Department:</strong> @Model.Department?.Name <br />
+                    <strong>Email:</strong> @Model.Email
+    </p>
+
+    <a href="@Url.Action("Index", "Student")" class="btn btn-outline-primary mt-3">
+            Back to List
+    </a>
+</div>
+</div>
+</div>
+</body>
+</html>

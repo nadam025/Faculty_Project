@@ -1,0 +1,22 @@
+﻿@model Lab1.Models.Instructor
+
+@{
+    ViewData["Title"] = "Add New Instructor";
+}
+
+<h2 class="mb-4 text-center text-primary">Add New Instructor</h2>
+
+<form asp-action="Add" method="post" class="p-4 shadow rounded bg-light">
+
+    <partial name="_EditvPV" model="Model" />
+    <div class="d-flex justify-content-between">
+        <button type="submit" class="btn btn-success px-4">Save</button>
+    </div>
+
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

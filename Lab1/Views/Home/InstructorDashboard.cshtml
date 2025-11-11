@@ -1,0 +1,30 @@
+﻿@model Lab1.Models.Instructor
+
+<h2>Instructor Dashboard</h2>
+
+<h3>My Courses</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Hours</th>
+            <th>Total Mark</th>
+            <th>Min Mark</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var ic in Model.InstructorCourses)
+        {
+            <tr>
+                <td>@ic.Course.Title</td>
+                <td>@ic.Course.Hours</td>
+                <td>@ic.Course.TotalMark</td>
+                <td>@ic.Course.MinMark</td>
+                <td>
+                    <a asp-controller="Course" asp-action="Edit" asp-route-id="@ic.CourseId">Edit</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

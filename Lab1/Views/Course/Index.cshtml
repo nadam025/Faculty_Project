@@ -1,0 +1,33 @@
+﻿@model IEnumerable<Lab1.Models.Course>
+
+<h2>Courses</h2>
+<a asp-action="Add" asp-controller="Course" class="btn btn-primary mb-3">+ Add New Course</a>
+
+<table class="table table-bordered table-striped text-center">
+    <thead class="table-dark">
+        
+        <tr>
+            <th>Title</th>
+            <th>Hours</th>
+            <th>Total Mark</th>
+            <th>Min Mark</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var course in Model)
+        {
+            <tr>
+                <td>@course.Title</td>
+                <td>@course.Hours</td>
+                <td>@course.TotalMark</td>
+                <td>@course.MinMark</td>
+                <td>
+                    <a asp-action="Details" asp-controller="Course" asp-route-id="@course.Id" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-controller="Course" asp-route-id="@course.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-controller="Course" asp-route-id="@course.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

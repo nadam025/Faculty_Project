@@ -1,0 +1,85 @@
+﻿@model Lab1.Models.Course
+
+    <!-- Title -->
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <!-- Hours -->
+    <div class="mb-3">
+        <label asp-for="Hours" class="form-label"></label>
+        <input asp-for="Hours" class="form-control" />
+        <span asp-validation-for="Hours" class="text-danger"></span>
+    </div>
+
+    <!-- Departments -->
+    <div class="mb-3">
+        <label>Departments</label>
+        <div class="dropdown">
+            <button class="btn btn-outline-primary dropdown-toggle w-100" type="button" id="deptDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                Select Departments
+            </button>
+            <ul class="dropdown-menu p-2 w-100" style="max-height: 250px; overflow-y: auto;">
+                @foreach (var dept in (List<Lab1.Models.Department>)ViewBag.Departments)
+                {
+                    var selectedDeptIds = ViewBag.SelectedDepartments as List<int> ?? new List<int>();
+                    bool isChecked = selectedDeptIds.Contains(dept.Id);
+
+                    <li>
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" name="SelectedDepartments" value="@dept.Id" @(isChecked ? "checked" : "") />
+                            <label class="form-check-label">@dept.Name</label>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    <!-- Instructors -->
+    <div class="mb-3">
+        <label>Instructors</label>
+        <div class="dropdown">
+            <button class="btn btn-outline-secondary dropdown-toggle w-100" type="button" id="instDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                Select Instructors
+            </button>
+            <ul class="dropdown-menu p-2 w-100" style="max-height: 250px; overflow-y: auto;">
+                @foreach (var inst in (List<Lab1.Models.Instructor>)ViewBag.Instructors)
+                {
+                    var selectedInstIds = ViewBag.SelectedInstructors as List<int> ?? new List<int>();
+                    bool isChecked = selectedInstIds.Contains(inst.Id);
+
+                    <li>
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" name="SelectedInstructors" value="@inst.Id" @(isChecked ? "checked" : "") />
+                            <label class="form-check-label">@inst.Name</label>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    <!-- TotalMark -->
+    <div class="mb-3">
+        <label asp-for="TotalMark" class="form-label"></label>
+        <input asp-for="TotalMark" class="form-control" />
+        <span asp-validation-for="TotalMark" class="text-danger"></span>
+    </div>
+
+    <!-- MinMark -->
+    <div class="mb-3">
+        <label asp-for="MinMark" class="form-label"></label>
+        <input asp-for="MinMark" class="form-control" />
+        <span asp-validation-for="MinMark" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

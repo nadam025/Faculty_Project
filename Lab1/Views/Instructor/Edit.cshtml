@@ -1,0 +1,22 @@
+﻿@model Lab1.Models.Instructor
+
+@{
+    ViewData["Title"] = "Edit Instructor";
+}
+
+<h2>Edit Instructor</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+<partial name="_EditvPV" model="Model" />
+    <br />
+    <div class="d-flex justify-content-between">
+        <button type="submit" class="btn btn-primary px-4">Save Changes</button>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

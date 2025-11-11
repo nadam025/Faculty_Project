@@ -1,0 +1,70 @@
+﻿<!-- Navigation-->
+<nav class="navbar navbar-expand-lg navbar-light bg-black py-3">
+    <div class="container px-5">
+        <a style="color: white" class="navbar-brand">
+            <span class="fw-bolder">Nada Mamdouh</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder">
+
+                @if (User.Identity.IsAuthenticated)
+                {
+                    if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item">
+                            <a style="color: azure" class="nav-link" asp-controller="Student" asp-action="Index">Students</a>
+                        </li>
+                        <li class="nav-item">
+                            <a style="color: azure" class="nav-link" asp-controller="Instructor" asp-action="Index">Instructors</a>
+                        </li>
+                        <li class="nav-item">
+                            <a style="color: azure" class="nav-link" asp-controller="Course" asp-action="Index">Courses</a>
+                        </li>
+                        <li class="nav-item">
+                            <a style="color: azure" class="nav-link" asp-controller="Department" asp-action="Index">Departments</a>
+                        </li>
+                    }
+                    else if (User.IsInRole("Instructor"))
+                    {
+                        <li class="nav-item">
+                            <a style="color: azure" class="nav-link" asp-controller="Course" asp-action="MyCourses">My Courses</a>
+                        </li>
+                        <li class="nav-item">
+                            <a style="color: azure" class="nav-link" asp-controller="Student" asp-action="Grades">Student Grades</a>
+                        </li>
+                    }
+                    else if (User.IsInRole("Student"))
+                    {
+                        <li class="nav-item">
+                            <a style="color: azure" class="nav-link" asp-controller="Course" asp-action="MyCourses">My Courses</a>
+                        </li>
+                        <li class="nav-item">
+                            <a style="color: azure" class="nav-link" asp-controller="Grades" asp-action="Index">My Grades</a>
+                        </li>
+                    }
+
+                    <!-- Logout button -->
+                    <li class="nav-item">
+                        <form method="post" asp-controller="Account" asp-action="Logout">
+                            <button type="submit" class="btn btn-link nav-link" style="color: azure; padding:0;">Logout</button>
+                        </form>
+                    </li>
+                }
+                else
+                {
+                    <!-- Login/Register for unauthenticated users -->
+                    <li class="nav-item">
+                        <a style="color: azure" class="nav-link" asp-controller="Account" asp-action="Login">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a style="color: azure" class="nav-link" asp-controller="Account" asp-action="Register">Register</a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</nav>

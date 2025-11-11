@@ -1,0 +1,32 @@
+﻿@model Lab1.Models.Instructor
+
+<h2>Instructor Details</h2>
+
+<div>
+    <h4>@Model.Name</h4>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <p><strong>Salary:</strong> @Model.Salary</p>
+    <p><strong>Department:</strong> @Model.Department?.Name</p>
+</div>
+
+<hr />
+
+<h4>Courses Taught:</h4>
+<ul>
+    @if (Model.InstructorCourses != null && Model.InstructorCourses.Any())
+    {
+        foreach (var ic in Model.InstructorCourses)
+        {
+            <li>@ic.Course.Title</li>
+        }
+    }
+    else
+    {
+        <li>No courses assigned yet.</li>
+    }
+</ul>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

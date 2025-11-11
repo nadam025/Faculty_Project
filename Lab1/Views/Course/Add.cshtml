@@ -1,0 +1,8 @@
+﻿@model Lab1.Models.Course
+
+<h2>Add New Course</h2>
+
+<form asp-action="Add" asp-controller="Course" method="post">
+    <partial name="_EditvPV" model="Model" />
+    <button type="submit" class="btn btn-success">Save</button>
+</form>

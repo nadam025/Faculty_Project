@@ -1,0 +1,64 @@
+﻿@model Lab1.Models.Course
+
+@{
+    ViewData["Title"] = "Course Details";
+}
+
+<h2>Course Details</h2>
+<hr />
+
+<div class="card shadow p-4">
+    <dl class="row">
+        <dt class="col-sm-3">Title</dt>
+        <dd class="col-sm-9">@Model.Title</dd>
+
+        <dt class="col-sm-3">Hours</dt>
+        <dd class="col-sm-9">@Model.Hours</dd>
+
+        <dt class="col-sm-3">Total Mark</dt>
+        <dd class="col-sm-9">@Model.TotalMark</dd>
+
+        <dt class="col-sm-3">Min Mark</dt>
+        <dd class="col-sm-9">@Model.MinMark</dd>
+
+
+
+        <dt class="col-sm-3">Instructors</dt>
+        <dd class="col-sm-9">
+            @if (Model.InstructorCourses != null && Model.InstructorCourses.Any())
+            {
+                <ul>
+                    @foreach (var ic in Model.InstructorCourses)
+                    {
+                        <li>@ic.Instructor?.Name</li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <span class="text-muted">No instructors assigned.</span>
+            }
+        </dd>
+
+        <dt class="col-sm-3">Students Enrolled</dt>
+        <dd class="col-sm-9">
+            @if (Model.StudentCourses != null && Model.StudentCourses.Any())
+            {
+                <ul>
+                    @foreach (var sc in Model.StudentCourses)
+                    {
+                        <li>@sc.Student?.Name</li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <span class="text-muted">No students enrolled.</span>
+            }
+        </dd>
+    </dl>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Back to List</a>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning mt-3">Edit</a>
+<a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger mt-3">Delete</a>

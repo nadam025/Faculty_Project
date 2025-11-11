@@ -1,0 +1,16 @@
+﻿@{
+    var roles = ViewBag.Roles as IList<string> ?? new List<string>();
+}
+
+@if (roles.Contains("Admin"))
+{
+    <p>You are an Admin. You can manage Students, Instructors, and Courses.</p>
+}
+else if (roles.Contains("Instructor"))
+{
+    <p>You are an Instructor. You can view and manage your Courses.</p>
+}
+else if (roles.Contains("Student"))
+{
+    <p>You are a Student. You can view your Courses and Grades.</p>
+}

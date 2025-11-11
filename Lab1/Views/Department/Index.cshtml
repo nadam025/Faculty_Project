@@ -1,0 +1,31 @@
+﻿@model IEnumerable<Lab1.Models.Department>
+
+
+    <h2 class="text-center mb-4">Departments List</h2>
+
+    <a asp-action="Add" asp-controller="Department" class="btn btn-primary mb-3">+ Add New Department</a>
+
+    <table class="table table-bordered table-striped text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Students Count</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var dept in Model)
+            {
+                <tr>
+                    <td>@dept.Id</td>
+                    <td>@dept.Name</td>
+                    <td>@(dept.Students?.Count ?? 0)</td>
+                    <td>
+                        <a asp-action="Edit" asp-controller="Department" asp-route-id="@dept.Id" class="btn btn-warning btn-sm">Edit</a>
+                        <a asp-action="Delete" asp-controller="Department" asp-route-id="@dept.Id" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>

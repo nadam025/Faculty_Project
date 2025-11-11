@@ -1,0 +1,79 @@
+﻿@model AdminDashboardViewModel
+
+<h2>Admin Dashboard</h2>
+
+<h3>Students</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model.Students)
+        {
+            <tr>
+                <td>@s.Name</td>
+                <td>@s.Email</td>
+                <td>
+                    <a asp-controller="Student" asp-action="Edit" asp-route-id="@s.Id">Edit</a> |
+                    <a asp-controller="Student" asp-action="Delete" asp-route-id="@s.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h3>Instructors</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var i in Model.Instructors)
+        {
+            <tr>
+                <td>@i.Name</td>
+                <td>@i.Email</td>
+                <td>
+                    <a asp-controller="Instructor" asp-action="Edit" asp-route-id="@i.Id">Edit</a> |
+                    <a asp-controller="Instructor" asp-action="Delete" asp-route-id="@i.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h3>Courses</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Hours</th>
+            <th>Total Mark</th>
+            <th>Min Mark</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model.Courses)
+        {
+            <tr>
+                <td>@c.Title</td>
+                <td>@c.Hours</td>
+                <td>@c.TotalMark</td>
+                <td>@c.MinMark</td>
+                <td>
+                    <a asp-controller="Course" asp-action="Edit" asp-route-id="@c.Id">Edit</a> |
+                    <a asp-controller="Course" asp-action="Delete" asp-route-id="@c.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

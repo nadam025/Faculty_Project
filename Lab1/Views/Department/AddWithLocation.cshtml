@@ -1,0 +1,23 @@
+﻿@model Lab1.Models.Department
+
+<form asp-action="AddWithLocation" method="post">
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Location">Location</label>
+        <select asp-for="Location" class="form-control">
+            <option value="">-- Select Location --</option>
+            <option value="Smart">Smart</option>
+            <option value="Fayoum">Fayoum</option>
+            <option value="Beni Swuef">Beni Swuef</option>
+        </select>
+        <span asp-validation-for="Location" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Department</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

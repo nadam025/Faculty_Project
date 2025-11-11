@@ -1,0 +1,12 @@
+﻿
+    @model Lab1.Models.AddView
+    @using Microsoft.AspNetCore.Mvc.Rendering
+
+    <h2>Edit Student</h2>
+
+    <form asp-action="Edit" method="post">
+        <partial name="_EditPV" model="Model" />
+        <button type="submit" class="btn btn-primary">Update</button>
+
+    </form>
+
